@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\TicketController as AdminTicketController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegisterController;
@@ -32,4 +33,10 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::resource('tickets', TicketController::class)
         ->whereNumber('ticket')
         ->middlewareFor('store', 'throttle:tickets');
+
+    Route::middleware('can:admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::resource('tickets', AdminTicketController::class)
+            ->only(['index', 'show', 'update'])
+            ->whereNumber('ticket');
+    });
 });

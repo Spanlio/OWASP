@@ -17,9 +17,12 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory;
 
+    protected $attributes = ['is_admin' => false];
+
     protected function casts(): array
     {
         return [
+            'is_admin' => 'boolean',
             // Hashes the password automatically (Argon2id, see config/hashing.php).
             'password' => 'hashed',
         ];
