@@ -1,7 +1,29 @@
 <?php
 
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RegisterController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return 'OK';
+// Available to everyone.
+Route::view('/', 'home')->name('home');
+
+// Only for visitors who are not signed in.
+Route::middleware('guest')->group(function () {
+    Route::get('/register', [RegisterController::class, 'create'])->name('register');
+    Route::post('/register', [RegisterController::class, 'store'])->middleware('throttle:register');
+    Route::get('/login', [LoginController::class, 'create'])->name('login');
+    Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:login');
+});
+
+// Only for signed-in users. auth.session ends other sessions after a password change.
+Route::middleware(['auth', 'auth.session'])->group(function () {
+    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile/username', [ProfileController::class, 'updateUsername'])->name('profile.username');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])
+        ->middleware('throttle:6,1')->name('profile.password');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])
+        ->middleware('throttle:6,1')->name('profile.destroy');
 });

@@ -131,6 +131,14 @@ return [
             'handler' => NullHandler::class,
         ],
 
+        // Security events (logins, denied access, account changes), one file per day.
+        'security' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/security.log'),
+            'level' => 'info',
+            'max_files' => 90,
+        ],
+
         'emergency' => [
             'path' => storage_path('logs/laravel.log'),
         ],
