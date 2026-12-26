@@ -44,6 +44,16 @@ class TicketTest extends TestCase
         $this->actingAs($user)->get('/tickets?q='.urlencode('āra APG'))->assertSee('Āra apgaismojums');
     }
 
+    public function test_long_list_is_split_into_pages(): void
+    {
+        $user = User::factory()->create();
+        Ticket::factory()->for($user)->create(['subject' => 'Vecākais pieteikums']);
+        Ticket::factory()->for($user)->count(10)->create();
+
+        $this->actingAs($user)->get('/tickets')->assertSee('Nākamā')->assertDontSee('Vecākais pieteikums');
+        $this->get('/tickets?page=2')->assertSee('Vecākais pieteikums')->assertSee('Iepriekšējā');
+    }
+
     public function test_other_users_ticket_is_not_accessible(): void
     {
         $ticket = Ticket::factory()->create(['subject' => 'Svešs temats']);
