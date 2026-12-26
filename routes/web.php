@@ -3,6 +3,7 @@
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
 
 // Available to everyone.
@@ -26,4 +27,9 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
         ->middleware('throttle:6,1')->name('profile.password');
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->middleware('throttle:6,1')->name('profile.destroy');
+
+    // Access to a single ticket is checked in TicketController through TicketPolicy.
+    Route::resource('tickets', TicketController::class)
+        ->whereNumber('ticket')
+        ->middlewareFor('store', 'throttle:tickets');
 });

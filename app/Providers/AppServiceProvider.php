@@ -22,6 +22,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Per-IP limits. Login also has a per-account limit in LoginController.
         RateLimiter::for('login', fn (Request $request) => Limit::perMinute(20)->by($request->ip()));
+        RateLimiter::for('tickets', fn (Request $request) => Limit::perMinute(5)->by($request->user()->id));
         RateLimiter::for('register', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
     }
 }
