@@ -133,6 +133,17 @@ return [
 
         // Security events (logins, denied access, account changes), one file per day.
         'security' => [
+            'driver' => 'stack',
+            'channels' => env('LOG_SLACK_WEBHOOK_URL') ? ['security_file', 'security_alerts'] : ['security_file'],
+        ],
+
+        'security_alerts' => [
+            'driver' => 'slack',
+            'url' => env('LOG_SLACK_WEBHOOK_URL'),
+            'level' => 'alert',
+        ],
+
+        'security_file' => [
             'driver' => 'daily',
             'path' => storage_path('logs/security.log'),
             'level' => 'info',
