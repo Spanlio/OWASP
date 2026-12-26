@@ -19,6 +19,16 @@ class SecurityTest extends TestCase
         return Log::channel('security')->getLogger()->getHandlers()[0];
     }
 
+    public function test_public_pages_render_for_guests(): void
+    {
+        $this->get('/')->assertOk()->assertSee('Artisan CLI');
+
+        $page = $this->get('/security')->assertOk();
+        foreach (range(1, 10) as $number) {
+            $page->assertSee(sprintf('A%02d:', $number));
+        }
+    }
+
     public function test_security_headers_are_sent_also_on_error_pages(): void
     {
         foreach (['/', '/does-not-exist'] as $url) {

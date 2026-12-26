@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 
 // Available to everyone.
 Route::view('/', 'home')->name('home');
+Route::view('/security', 'security')->name('security');
 
 // Only for visitors who are not signed in.
 Route::middleware('guest')->group(function () {

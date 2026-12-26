@@ -12,6 +12,7 @@
         <a class="brand" href="{{ route('home') }}">{{ config('app.name') }}</a>
         @php($link = fn (string $pattern) => request()->routeIs($pattern) ? 'page' : 'false')
         <a href="{{ route('home') }}" aria-current="{{ $link('home') }}">Sākumlapa</a>
+        <a href="{{ route('security') }}" aria-current="{{ $link('security') }}">Drošības pārskats</a>
         @auth
             <a href="{{ route('tickets.index') }}" aria-current="{{ request()->routeIs('tickets.*') && ! request()->routeIs('tickets.create') ? 'page' : 'false' }}">Mani pieteikumi</a>
             <a href="{{ route('tickets.create') }}" aria-current="{{ $link('tickets.create') }}">Jauns pieteikums</a>

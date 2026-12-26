@@ -39,3 +39,5 @@ dd { margin: 0 0 .75rem; overflow-wrap: anywhere; }
 code { background: #eceef2; padding: .05rem .3rem; border-radius: 4px; overflow-wrap: anywhere; }
 pre { background: #eceef2; padding: .75rem 1rem; border-radius: 6px; overflow-x: auto; }
 pre code { padding: 0; }
+h3 { font-size: 1rem; margin-bottom: .25rem; }
+section h2 { margin-top: 0; }
