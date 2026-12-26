@@ -36,6 +36,14 @@ class TicketTest extends TestCase
         $this->assertModelMissing($ticket);
     }
 
+    public function test_search_ignores_letter_case_also_for_latvian_letters(): void
+    {
+        $user = User::factory()->create();
+        Ticket::factory()->for($user)->create(['subject' => 'Āra apgaismojums']);
+
+        $this->actingAs($user)->get('/tickets?q='.urlencode('āra APG'))->assertSee('Āra apgaismojums');
+    }
+
     public function test_other_users_ticket_is_not_accessible(): void
     {
         $ticket = Ticket::factory()->create(['subject' => 'Svešs temats']);

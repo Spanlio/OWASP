@@ -19,6 +19,13 @@ class Ticket extends Model
 
     protected $attributes = ['status' => 'new'];
 
+    protected static function booted(): void
+    {
+        static::saving(function (Ticket $ticket) {
+            $ticket->subject_search = mb_strtolower($ticket->subject);
+        });
+    }
+
     protected function casts(): array
     {
         return [

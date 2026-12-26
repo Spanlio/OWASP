@@ -19,7 +19,7 @@ class TicketController extends Controller
         // The query starts from the signed-in user, so other users' tickets are never loaded.
         // The search text is sent as a bound parameter, never concatenated into SQL.
         $tickets = $request->user()->tickets()
-            ->when($search, fn ($query) => $query->where('subject', 'like', "%{$search}%"))
+            ->when($search, fn ($query) => $query->where('subject_search', 'like', '%'.mb_strtolower($search).'%'))
             ->latest('id')
             ->paginate(10)
             ->withQueryString();
@@ -78,6 +78,8 @@ class TicketController extends Controller
             'subject' => ['required', 'string', 'max:150'],
             'priority' => ['required', Rule::enum(Priority::class)],
             'message' => ['required', 'string', 'max:5000'],
+        ], [
+            'phone.regex' => 'Ievadi tālruņa numuru, piemēram, +371 20000000 (tikai cipari un atstarpes).',
         ]);
     }
 }

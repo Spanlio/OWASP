@@ -16,6 +16,8 @@ return new class extends Migration
             $table->text('email');
             $table->text('phone');
             $table->string('subject', 150);
+            // Lowercase copy for search: SQLite ignores letter case only for A-Z, not for Ā, Č, Š.
+            $table->string('subject_search', 150);
             $table->string('priority', 10);
             $table->string('status', 20)->default('new');
             $table->text('message');

@@ -38,6 +38,9 @@
     @if (session('status'))
         <p class="flash" role="status">{{ session('status') }}</p>
     @endif
+    @if (count($errors->getBags()))
+        <p class="flash failed" role="alert">Neizdevās. Pārbaudi atzīmētos laukus.</p>
+    @endif
     @yield('content')
 </main>
 </body>

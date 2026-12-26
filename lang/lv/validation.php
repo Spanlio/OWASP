@@ -7,7 +7,7 @@ return [
     'unique' => 'Šāds ":attribute" jau ir aizņemts.',
     'confirmed' => 'Paroles nesakrīt.',
     'current_password' => 'Nepareiza parole.',
-    'alpha_dash' => 'Laukā ":attribute" drīkst būt tikai latīņu burti, cipari, "-" un "_".',
+    'alpha_dash' => 'Laukā ":attribute" drīkst būt tikai burti bez garumzīmēm (a–z), cipari, "-" un "_".',
     'regex' => 'Lauka ":attribute" formāts nav derīgs.',
     'enum' => 'Izvēlētā vērtība laukā ":attribute" nav derīga.',
     'min' => ['string' => 'Laukā ":attribute" jābūt vismaz :min simboliem.'],
