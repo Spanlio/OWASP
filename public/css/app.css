@@ -41,3 +41,4 @@ pre { background: #eceef2; padding: .75rem 1rem; border-radius: 6px; overflow-x:
 pre code { padding: 0; }
 h3 { font-size: 1rem; margin-bottom: .25rem; }
 section h2 { margin-top: 0; }
+ol.card { padding-left: 2.75rem; }
