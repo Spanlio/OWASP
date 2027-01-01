@@ -116,7 +116,8 @@
     <h2>A06: Nedrošs dizains <span class="muted">(Insecure Design)</span></h2>
     <h3>Kā risks novērsts</h3>
     <ul>
-        <li>Par administratoru var padarīt tikai no servera komandrindas, nevis caur vietni.</li>
+        <li>Pirmo administratoru izveido no servera komandrindas. Vietnē tiesības citam lietotājam var piešķirt tikai administrators, vēlreiz ievadot savu paroli, un to pieraksta žurnālfailā.</li>
+        <li>Noņemt administratora tiesības var tikai no komandrindas, tāpēc pārņemts administratora konts nevar atstumt pārējos administratorus.</li>
         <li>Pieteikuma īpašnieku un statusu ar formu iesūtīt nevar.</li>
         <li>Administratoram ir tikai nepieciešamās tiesības: viņš var mainīt statusu, bet ne pieteikuma saturu.</li>
         <li>Ir ierobežots, cik reižu minūtē var reģistrēties, mēģināt pieteikties un iesniegt pieteikumu.</li>
@@ -125,6 +126,7 @@
     <h3>Kur tas ir kodā</h3>
     <ul>
         <li><code>app/Console/Commands/MakeAdmin.php</code> – <code>handle()</code></li>
+        <li><code>app/Http/Controllers/Admin/AdministratorController.php</code> – <code>store()</code></li>
         <li><code>app/Models/Ticket.php</code> – <code>#[Fillable]</code></li>
         <li><code>AppServiceProvider::boot()</code> – <code>RateLimiter::for()</code>; <code>ProfileController::destroy()</code></li>
         <li><code>app/Http/Controllers/Admin/TicketController.php</code> – <code>update()</code></li>
@@ -133,6 +135,7 @@
     <ul>
         <li>Vienas minūtes laikā iesniedz 6 pieteikumus → sestajā reizē <strong>429</strong>.</li>
         <li>Profilā mēģini dzēst kontu ar nepareizu paroli → konts netiek izdzēsts.</li>
+        <li>Kā administrators sadaļā „Administratori” ievadi lietotāja e-pastu un nepareizu paroli → tiesības netiek piešķirtas.</li>
     </ul>
 </section>
 

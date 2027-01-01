@@ -17,7 +17,8 @@
             <a href="{{ route('tickets.index') }}" aria-current="{{ request()->routeIs('tickets.*') && ! request()->routeIs('tickets.create') ? 'page' : 'false' }}">Mani pieteikumi</a>
             <a href="{{ route('tickets.create') }}" aria-current="{{ $link('tickets.create') }}">Jauns pieteikums</a>
             @can('admin')
-                <a href="{{ route('admin.tickets.index') }}" aria-current="{{ $link('admin.*') }}">Visi pieteikumi</a>
+                <a href="{{ route('admin.tickets.index') }}" aria-current="{{ $link('admin.tickets.*') }}">Visi pieteikumi</a>
+                <a href="{{ route('admin.administrators.index') }}" aria-current="{{ $link('admin.administrators.*') }}">Administratori</a>
             @endcan
             <a href="{{ route('profile.edit') }}" aria-current="{{ $link('profile.*') }}">Profils</a>
         @endauth

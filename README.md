@@ -20,11 +20,14 @@ composer setup        # install, create .env, APP_KEY and the SQLite database
 php artisan serve     # http://127.0.0.1:8000
 ```
 
-Make yourself an admin after registering:
+Make yourself the first admin after registering:
 
 ```bash
 php artisan app:make-admin you@example.com
 ```
+
+After that an admin can promote other registered users on the **Administratori** page, confirming
+with their own password. Removing the role stays on the command line (`--revoke`).
 
 ## Tests and checks
 
@@ -40,7 +43,7 @@ tail -f storage/logs/mail.log       # alert emails while MAIL_MAILER=log
 | Path | Contents |
 |---|---|
 | `routes/web.php` | All routes and who may use them |
-| `app/Http/Controllers` | Register, login, profile, tickets, admin tickets |
+| `app/Http/Controllers` | Register, login, profile, tickets, admin tickets and administrators |
 | `app/Policies/TicketPolicy.php` | Only the owner may view, edit or delete a ticket |
 | `app/Models` | `User`, `Ticket` (encrypted columns) |
 | `app/Http/Middleware/SecurityHeaders.php` | CSP and other headers |

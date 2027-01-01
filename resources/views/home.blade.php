@@ -11,6 +11,7 @@
     <li>Sadaļā <strong>Mani pieteikumi</strong> apskati, meklē, labo vai dzēs savus pieteikumus.</li>
     <li>Sadaļā <strong>Profils</strong> maini lietotājvārdu un paroli vai dzēs kontu.</li>
     <li>Administrators sadaļā <strong>Visi pieteikumi</strong> redz visus pieteikumus un maina to statusu.</li>
+    <li>Sadaļā <strong>Administratori</strong> administrators var piešķirt administratora tiesības citam lietotājam.</li>
 </ol>
 
 <h2>Ietvars: Laravel {{ Illuminate\Foundation\Application::VERSION }}</h2>
@@ -31,7 +32,7 @@
 </div>
 
 <h2>Artisan CLI</h2>
-<p>Artisan ir Laravel komandrinda (<code>php artisan …</code>). Tā nepieciešama, lai atkārtotus darbus veiktu ātri un vienādi: ģenerētu failus pēc parauga, mainītu datubāzi, palaistu testus un sagatavotu lietotni serverim. Dažas darbības, piemēram, administratora piešķiršana, ar nolūku ir pieejamas tikai tam, kam ir piekļuve serverim.</p>
+<p>Artisan ir Laravel komandrinda (<code>php artisan …</code>). Tā nepieciešama, lai atkārtotus darbus veiktu ātri un vienādi: ģenerētu failus pēc parauga, mainītu datubāzi, palaistu testus un sagatavotu lietotni serverim. Dažas darbības, piemēram, pirmā administratora izveide, ar nolūku ir pieejamas tikai tam, kam ir piekļuve serverim.</p>
 <div class="table-wrap card">
     <table>
         <tr><th>Komanda</th><th>Ko dara</th></tr>

@@ -6,7 +6,8 @@ use App\Models\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 
-// The only way to grant the admin role: it needs access to the server, not to the website.
+// Creates the first admin (admins can then add more on the website) and is the only way
+// to remove the role. It needs access to the server.
 class MakeAdmin extends Command
 {
     protected $signature = 'app:make-admin {email} {--revoke : Remove the admin role}';

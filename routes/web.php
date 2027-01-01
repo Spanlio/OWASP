@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdministratorController;
 use App\Http\Controllers\Admin\TicketController as AdminTicketController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ProfileController;
@@ -39,5 +40,9 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
         Route::resource('tickets', AdminTicketController::class)
             ->only(['index', 'show', 'update'])
             ->whereNumber('ticket');
+
+        Route::resource('administrators', AdministratorController::class)
+            ->only(['index', 'store'])
+            ->middlewareFor('store', 'throttle:6,1');
     });
 });
