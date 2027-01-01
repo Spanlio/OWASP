@@ -189,11 +189,13 @@
     <ul>
         <li>Atsevišķā žurnālfailā pieraksta reģistrāciju, pieteikšanos (arī neveiksmīgu), bloķēšanu, atteiktu piekļuvi, paroles maiņu, konta dzēšanu, kā arī lomu un statusu maiņu.</li>
         <li>Paroles un žetonus nepieraksta. Žurnālfailus glabā 90 dienas.</li>
-        <li>Pieteikšanās bloķēšanu pieraksta ar līmeni <code>alert</code>, un, ja iestatīts <code>LOG_SLACK_WEBHOOK_URL</code>, par to nosūta brīdinājumu uz Slack.</li>
+        <li>Ja no vienas IP adreses minūtes laikā ir 10 neveiksmīgi pieteikšanās mēģinājumi, administratoriem nosūta brīdinājuma e-pastu (ne biežāk kā reizi minūtē). Lokāli e-pastu nenosūta, bet ieraksta failā <code>storage/logs/mail.log</code>.</li>
+        <li>Pieteikšanās bloķēšanu pieraksta ar līmeni <code>alert</code>, un, ja iestatīts <code>LOG_SLACK_WEBHOOK_URL</code>, par to nosūta brīdinājumu arī uz Slack.</li>
     </ul>
     <h3>Kur tas ir kodā</h3>
     <ul>
-        <li><code>app/Listeners/LogSecurityEvents.php</code> – <code>subscribe()</code></li>
+        <li><code>app/Listeners/LogSecurityEvents.php</code> – <code>subscribe()</code>, <code>countFailedAttempt()</code></li>
+        <li><code>app/Mail/RepeatedFailedLogins.php</code>; <code>resources/views/mail/repeated-failed-logins.blade.php</code></li>
         <li><code>bootstrap/app.php</code> – <code>withExceptions()</code></li>
         <li><code>config/logging.php</code> – kanāli <code>security</code>, <code>security_alerts</code></li>
     </ul>
@@ -201,6 +203,7 @@
     <ul>
         <li>Terminālī palaid <code>tail -f storage/logs/security-*.log</code> un ievadi nepareizu paroli → parādās ieraksts „Login failed”.</li>
         <li>Atver svešu pieteikumu → parādās ieraksts „Request refused”.</li>
+        <li>Minūtes laikā 10 reizes ievadi nepareizu paroli → failā <code>storage/logs/mail.log</code> parādās e-pasts administratoram (vajag vismaz vienu administratoru).</li>
     </ul>
 </section>
 

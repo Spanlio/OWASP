@@ -2,12 +2,16 @@
 
 namespace Tests\Feature;
 
+use App\Mail\RepeatedFailedLogins;
 use App\Models\Ticket;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Monolog\Handler\TestHandler;
+use RuntimeException;
 use Tests\TestCase;
 
 class SecurityTest extends TestCase
@@ -60,6 +64,57 @@ class SecurityTest extends TestCase
         $ticket = Ticket::factory()->create();
         $this->actingAs($user)->get("/tickets/{$ticket->id}")->assertNotFound();
         $this->assertTrue($this->securityLog()->hasWarningThatContains('Request refused'));
+    }
+
+    private function failToLogIn(string $email, int $times): void
+    {
+        foreach (range(1, $times) as $attempt) {
+            $this->post('/login', ['email' => $email, 'password' => 'wrong']);
+        }
+    }
+
+    public function test_admins_get_one_email_after_ten_refused_logins_from_one_ip(): void
+    {
+        Mail::fake();
+        $admin = User::factory()->admin()->create();
+        $user = User::factory()->create();
+
+        $this->failToLogIn($user->email, 12);
+
+        Mail::assertSentCount(1);
+        Mail::assertSent(RepeatedFailedLogins::class, fn (RepeatedFailedLogins $mail) => $mail->hasTo($admin->email)
+            && ! $mail->hasTo($user->email));
+    }
+
+    public function test_no_email_is_sent_after_nine_refused_logins(): void
+    {
+        Mail::fake();
+        User::factory()->admin()->create();
+
+        $this->failToLogIn('nobody@example.com', 9);
+
+        Mail::assertNothingOutgoing();
+    }
+
+    public function test_alert_email_names_the_ip_and_the_number_of_attempts(): void
+    {
+        $mail = new RepeatedFailedLogins('203.0.113.7', 10);
+
+        $mail->assertSeeInText('IP adrese: 203.0.113.7');
+        $mail->assertSeeInText('10 neveiksmīgi');
+    }
+
+    public function test_login_still_answers_when_the_alert_email_cannot_be_sent(): void
+    {
+        Exceptions::fake();
+        Mail::shouldReceive('to')->once()->andThrow(new RuntimeException('Mail server is down'));
+        User::factory()->admin()->create();
+        $this->failToLogIn('nobody@example.com', 9);
+
+        $response = $this->post('/login', ['email' => 'nobody@example.com', 'password' => 'wrong']);
+
+        $response->assertRedirect()->assertSessionHasErrors('email');
+        Exceptions::assertReported(RuntimeException::class);
     }
 
     public function test_internal_errors_show_no_technical_details(): void

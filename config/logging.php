@@ -143,6 +143,13 @@ return [
             'level' => 'alert',
         ],
 
+        // Where emails end up when MAIL_MAILER=log. The log mailer writes at "debug" level.
+        'mail' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/mail.log'),
+            'level' => 'debug',
+        ],
+
         'security_file' => [
             'driver' => 'daily',
             'path' => storage_path('logs/security.log'),

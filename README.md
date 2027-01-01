@@ -32,6 +32,7 @@ php artisan app:make-admin you@example.com
 php artisan test      # feature tests, including the security behaviour
 composer run security # known vulnerabilities in dependencies
 tail -f storage/logs/security-*.log
+tail -f storage/logs/mail.log       # alert emails while MAIL_MAILER=log
 ```
 
 ## Project layout
@@ -43,7 +44,8 @@ tail -f storage/logs/security-*.log
 | `app/Policies/TicketPolicy.php` | Only the owner may view, edit or delete a ticket |
 | `app/Models` | `User`, `Ticket` (encrypted columns) |
 | `app/Http/Middleware/SecurityHeaders.php` | CSP and other headers |
-| `app/Listeners/LogSecurityEvents.php` | Security log |
+| `app/Listeners/LogSecurityEvents.php` | Security log and failed-login alert |
+| `app/Mail/RepeatedFailedLogins.php` | Alert email to admins after 10 failed logins a minute |
 | `app/Providers/AppServiceProvider.php` | Password rules, rate limits, admin gate |
 | `resources/views` | Blade templates |
 | `tests/Feature` | Automated tests |
@@ -54,6 +56,7 @@ tail -f storage/logs/security-*.log
 2. `composer install --no-dev --optimize-autoloader`
 3. Copy `.env.example` to `.env` and set `APP_ENV=production`, `APP_URL=https://your-domain`,
    keep `APP_DEBUG=false`. Behind a reverse proxy also set `TRUSTED_PROXIES`.
+   For security alert emails set `MAIL_MAILER=smtp` and the other `MAIL_*` values.
 4. `php artisan key:generate` (once only), create `database/database.sqlite`,
    then `php artisan migrate --force` and `php artisan optimize`.
 5. Make `storage/`, `bootstrap/cache/` and `database/` writable by the web server.
