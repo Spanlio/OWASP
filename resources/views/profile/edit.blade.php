@@ -21,7 +21,7 @@
 </form>
 
 <h2>Konta dzēšana</h2>
-<form class="card" method="post" action="{{ route('profile.destroy') }}">
+<form class="card danger-zone" method="post" action="{{ route('profile.destroy') }}">
     @csrf @method('delete')
     <p>Konts un visi tā pieteikumi tiks neatgriezeniski izdzēsti.</p>
     <x-field name="delete_password" label="Apstiprini ar paroli" type="password" bag="delete" autocomplete="current-password" />

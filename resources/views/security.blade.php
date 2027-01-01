@@ -4,7 +4,13 @@
 <h1>Drošības pārskats</h1>
 <p>Šeit par katru no desmit <strong>OWASP Top 10:2025</strong> riskiem ir paskaidrots, kā tas šajā projektā ir novērsts, kur to atrast kodā un kā to pārbaudīt.</p>
 
-<section class="card">
+<nav class="toc" aria-label="OWASP punkti">
+    @foreach (range(1, 10) as $number)
+        <a href="#a{{ sprintf('%02d', $number) }}">A{{ sprintf('%02d', $number) }}</a>
+    @endforeach
+</nav>
+
+<section class="card" id="a01">
     <h2>A01: Bojāta piekļuves kontrole <span class="muted">(Broken Access Control)</span></h2>
     <h3>Kā risks novērsts</h3>
     <ul>
@@ -29,7 +35,7 @@
     </ul>
 </section>
 
-<section class="card">
+<section class="card" id="a02">
     <h2>A02: Neatbilstoša drošības konfigurācija <span class="muted">(Security Misconfiguration)</span></h2>
     <h3>Kā risks novērsts</h3>
     <ul>
@@ -51,7 +57,7 @@
     </ul>
 </section>
 
-<section class="card">
+<section class="card" id="a03">
     <h2>A03: Programmatūras piegādes ķēdes kļūmes <span class="muted">(Software Supply Chain Failures)</span></h2>
     <h3>Kā risks novērsts</h3>
     <ul>
@@ -70,7 +76,7 @@
     </ul>
 </section>
 
-<section class="card">
+<section class="card" id="a04">
     <h2>A04: Šifrēšanas kļūdas <span class="muted">(Cryptographic Failures)</span></h2>
     <h3>Kā risks novērsts</h3>
     <ul>
@@ -92,7 +98,7 @@
     </ul>
 </section>
 
-<section class="card">
+<section class="card" id="a05">
     <h2>A05: Injekcijas <span class="muted">(Injection)</span></h2>
     <h3>Kā risks novērsts</h3>
     <ul>
@@ -112,12 +118,12 @@
     </ul>
 </section>
 
-<section class="card">
+<section class="card" id="a06">
     <h2>A06: Nedrošs dizains <span class="muted">(Insecure Design)</span></h2>
     <h3>Kā risks novērsts</h3>
     <ul>
-        <li>Pirmo administratoru izveido no servera komandrindas. Vietnē tiesības citam lietotājam var piešķirt tikai administrators, vēlreiz ievadot savu paroli, un to pieraksta žurnālfailā.</li>
-        <li>Noņemt administratora tiesības var tikai no komandrindas, tāpēc pārņemts administratora konts nevar atstumt pārējos administratorus.</li>
+        <li>Pirmo administratoru izveido no servera komandrindas. Vietnē tiesības citam lietotājam var piešķirt vai noņemt tikai administrators, vēlreiz ievadot savu paroli, un katru izmaiņu pieraksta žurnālfailā.</li>
+        <li>Savas tiesības noņemt nevar, lai administrators nejauši sevi neizslēgtu. Ja kāds tiek pie administratora konta un paroles, pārējo tiesības var atjaunot no servera komandrindas.</li>
         <li>Pieteikuma īpašnieku un statusu ar formu iesūtīt nevar.</li>
         <li>Administratoram ir tikai nepieciešamās tiesības: viņš var mainīt statusu, bet ne pieteikuma saturu.</li>
         <li>Ir ierobežots, cik reižu minūtē var reģistrēties, mēģināt pieteikties un iesniegt pieteikumu.</li>
@@ -126,7 +132,7 @@
     <h3>Kur tas ir kodā</h3>
     <ul>
         <li><code>app/Console/Commands/MakeAdmin.php</code> – <code>handle()</code></li>
-        <li><code>app/Http/Controllers/Admin/AdministratorController.php</code> – <code>store()</code></li>
+        <li><code>app/Http/Controllers/Admin/AdministratorController.php</code> – <code>store()</code>, <code>destroy()</code></li>
         <li><code>app/Models/Ticket.php</code> – <code>#[Fillable]</code></li>
         <li><code>AppServiceProvider::boot()</code> – <code>RateLimiter::for()</code>; <code>ProfileController::destroy()</code></li>
         <li><code>app/Http/Controllers/Admin/TicketController.php</code> – <code>update()</code></li>
@@ -135,11 +141,11 @@
     <ul>
         <li>Vienas minūtes laikā iesniedz 6 pieteikumus → sestajā reizē <strong>429</strong>.</li>
         <li>Profilā mēģini dzēst kontu ar nepareizu paroli → konts netiek izdzēsts.</li>
-        <li>Kā administrators sadaļā „Administratori” ievadi lietotāja e-pastu un nepareizu paroli → tiesības netiek piešķirtas.</li>
+        <li>Kā administrators sadaļā „Administratori” ievadi lietotāja e-pastu un nepareizu paroli → tiesības netiek piešķirtas. Tāpat ar nepareizu paroli tās nevar noņemt.</li>
     </ul>
 </section>
 
-<section class="card">
+<section class="card" id="a07">
     <h2>A07: Autentifikācijas kļūdas <span class="muted">(Authentication Failures)</span></h2>
     <h3>Kā risks novērsts</h3>
     <ul>
@@ -164,7 +170,7 @@
     </ul>
 </section>
 
-<section class="card">
+<section class="card" id="a08">
     <h2>A08: Programmatūras vai datu integritātes kļūdas <span class="muted">(Software or Data Integrity Failures)</span></h2>
     <h3>Kā risks novērsts</h3>
     <ul>
@@ -186,7 +192,7 @@
     </ul>
 </section>
 
-<section class="card">
+<section class="card" id="a09">
     <h2>A09: Drošības žurnālfailu un brīdināšanas kļūdas <span class="muted">(Security Logging &amp; Alerting Failures)</span></h2>
     <h3>Kā risks novērsts</h3>
     <ul>
@@ -210,7 +216,7 @@
     </ul>
 </section>
 
-<section class="card">
+<section class="card" id="a10">
     <h2>A10: Izņēmuma situāciju nepareiza apstrāde <span class="muted">(Mishandling of Exceptional Conditions)</span></h2>
     <h3>Kā risks novērsts</h3>
     <ul>

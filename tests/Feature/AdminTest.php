@@ -68,6 +68,51 @@ class AdminTest extends TestCase
         $this->assertFalse($user->fresh()->is_admin);
     }
 
+    public function test_admin_removes_another_admins_role_after_confirming_the_password(): void
+    {
+        $other = User::factory()->admin()->create();
+
+        $response = $this->actingAs(User::factory()->admin()->create())
+            ->delete("/admin/administrators/{$other->id}", ['current_password' => 'Test-Password-123']);
+
+        $response->assertSessionHasNoErrors();
+        $this->assertFalse($other->fresh()->is_admin);
+        $this->assertTrue(Log::channel('security')->getLogger()->getHandlers()[0]->hasWarningThatContains('Admin role changed'));
+    }
+
+    public function test_admin_role_is_not_removed_with_a_wrong_password(): void
+    {
+        $other = User::factory()->admin()->create();
+
+        $response = $this->actingAs(User::factory()->admin()->create())
+            ->delete("/admin/administrators/{$other->id}", ['current_password' => 'wrong']);
+
+        $response->assertSessionHasErrorsIn("remove{$other->id}", ['current_password']);
+        $this->assertTrue($other->fresh()->is_admin);
+    }
+
+    public function test_admin_cannot_remove_their_own_role(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $response = $this->actingAs($admin)
+            ->delete("/admin/administrators/{$admin->id}", ['current_password' => 'Test-Password-123']);
+
+        $response->assertForbidden();
+        $this->assertTrue($admin->fresh()->is_admin);
+    }
+
+    public function test_regular_user_cannot_remove_an_admins_role(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $response = $this->actingAs(User::factory()->create())
+            ->delete("/admin/administrators/{$admin->id}", ['current_password' => 'Test-Password-123']);
+
+        $response->assertForbidden();
+        $this->assertTrue($admin->fresh()->is_admin);
+    }
+
     public function test_adding_an_unregistered_email_as_admin_is_rejected(): void
     {
         $response = $this->actingAs(User::factory()->admin()->create())

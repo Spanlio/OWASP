@@ -6,8 +6,8 @@ use App\Models\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 
-// Creates the first admin (admins can then add more on the website) and is the only way
-// to remove the role. It needs access to the server.
+// Creates the first admin (admins can then manage the role on the website) and restores
+// a lost role. It needs access to the server.
 class MakeAdmin extends Command
 {
     protected $signature = 'app:make-admin {email} {--revoke : Remove the admin role}';

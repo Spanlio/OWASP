@@ -26,8 +26,8 @@ Make yourself the first admin after registering:
 php artisan app:make-admin you@example.com
 ```
 
-After that an admin can promote other registered users on the **Administratori** page, confirming
-with their own password. Removing the role stays on the command line (`--revoke`).
+After that an admin can give or remove the role on the **Administratori** page, confirming with
+their own password. Nobody can remove their own role there; `--revoke` works on the command line.
 
 ## Tests and checks
 

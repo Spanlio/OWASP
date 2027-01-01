@@ -10,8 +10,8 @@
                 <td>{{ $ticket->id }}</td>
                 <td>{{ $ticket->user->username }}</td>
                 <td><a href="{{ route('admin.tickets.show', $ticket) }}">{{ $ticket->subject }}</a></td>
-                <td>{{ $ticket->priority->label() }}</td>
-                <td>{{ $ticket->status->label() }}</td>
+                <td><x-badge :value="$ticket->priority" /></td>
+                <td><x-badge :value="$ticket->status" /></td>
             </tr>
         @empty
             <tr><td colspan="5">Pieteikumu nav.</td></tr>

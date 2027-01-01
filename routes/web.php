@@ -42,7 +42,9 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
             ->whereNumber('ticket');
 
         Route::resource('administrators', AdministratorController::class)
-            ->only(['index', 'store'])
-            ->middlewareFor('store', 'throttle:6,1');
+            ->only(['index', 'store', 'destroy'])
+            ->parameters(['administrators' => 'user'])
+            ->whereNumber('user')
+            ->middlewareFor(['store', 'destroy'], 'throttle:6,1');
     });
 });

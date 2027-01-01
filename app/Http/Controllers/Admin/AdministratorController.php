@@ -10,10 +10,10 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
-// Lets an admin give the admin role to another registered user.
+// Lets an admin give the admin role to another registered user, or take it away.
 // All routes here are protected by the can:admin middleware (see routes/web.php).
-// The role can only be removed from the command line (app:make-admin --revoke),
-// so a taken over admin account cannot lock the other admins out.
+// Every change needs the password again. Nobody can remove their own role, and a lost
+// role can always be restored from the command line (app:make-admin).
 class AdministratorController extends Controller
 {
     public function index(): View
@@ -41,16 +41,39 @@ class AdministratorController extends Controller
             return back()->with('status', "{$user->username} jau ir administrators.");
         }
 
-        $user->is_admin = true; // is_admin is not mass assignable
+        $this->changeRole($request, $user, true);
+
+        return back()->with('status', "{$user->username} tagad ir administrators.");
+    }
+
+    public function destroy(Request $request, User $user): RedirectResponse
+    {
+        abort_if($request->user()->is($user), 403);
+
+        // One error bag per user, so the message appears next to the right form.
+        $request->validateWithBag("remove{$user->id}", [
+            'current_password' => ['required', 'current_password'],
+        ]);
+
+        if (! $user->is_admin) {
+            return back()->with('status', "{$user->username} nav administrators.");
+        }
+
+        $this->changeRole($request, $user, false);
+
+        return back()->with('status', "{$user->username} vairs nav administrators.");
+    }
+
+    private function changeRole(Request $request, User $user, bool $isAdmin): void
+    {
+        $user->is_admin = $isAdmin; // is_admin is not mass assignable
         $user->save();
 
         Log::channel('security')->warning('Admin role changed', [
             'user_id' => $user->id,
-            'is_admin' => true,
-            'granted_by' => $request->user()->id,
+            'is_admin' => $isAdmin,
+            'changed_by' => $request->user()->id,
             'ip' => $request->ip(),
         ]);
-
-        return back()->with('status', "{$user->username} tagad ir administrators.");
     }
 }

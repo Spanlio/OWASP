@@ -1,8 +1,17 @@
 @extends('layouts.app')
 @section('title', 'Sākumlapa')
 @section('content')
-<h1>Pieteikumu sistēma</h1>
-<p>Droša tīmekļa lietotne, kurā var reģistrēties, iesniegt pieteikumus un sekot līdzi to statusam. Katrs lietotājs redz tikai savus pieteikumus.</p>
+<div class="hero">
+    <h1>Pieteikumu sistēma</h1>
+    <p>Droša tīmekļa lietotne, kurā var reģistrēties, iesniegt pieteikumus un sekot līdzi to statusam. Katrs lietotājs redz tikai savus pieteikumus.</p>
+    @auth
+        <a class="button" href="{{ route('tickets.create') }}">Jauns pieteikums</a>
+        <a class="button secondary" href="{{ route('tickets.index') }}">Mani pieteikumi</a>
+    @else
+        <a class="button" href="{{ route('register') }}">Reģistrēties</a>
+        <a class="button secondary" href="{{ route('login') }}">Pieteikties</a>
+    @endauth
+</div>
 
 <h2>Kā lietot</h2>
 <ol class="card">
@@ -11,7 +20,7 @@
     <li>Sadaļā <strong>Mani pieteikumi</strong> apskati, meklē, labo vai dzēs savus pieteikumus.</li>
     <li>Sadaļā <strong>Profils</strong> maini lietotājvārdu un paroli vai dzēs kontu.</li>
     <li>Administrators sadaļā <strong>Visi pieteikumi</strong> redz visus pieteikumus un maina to statusu.</li>
-    <li>Sadaļā <strong>Administratori</strong> administrators var piešķirt administratora tiesības citam lietotājam.</li>
+    <li>Sadaļā <strong>Administratori</strong> administrators var piešķirt vai noņemt administratora tiesības.</li>
 </ol>
 
 <h2>Ietvars: Laravel {{ Illuminate\Foundation\Application::VERSION }}</h2>

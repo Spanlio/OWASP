@@ -18,8 +18,8 @@
                 <tr>
                     <td>{{ $ticket->id }}</td>
                     <td><a href="{{ route('tickets.show', $ticket) }}">{{ $ticket->subject }}</a></td>
-                    <td>{{ $ticket->priority->label() }}</td>
-                    <td>{{ $ticket->status->label() }}</td>
+                    <td><x-badge :value="$ticket->priority" /></td>
+                    <td><x-badge :value="$ticket->status" /></td>
                     <td>{{ $ticket->created_at->format('d.m.Y H:i') }}</td>
                 </tr>
             @endforeach
